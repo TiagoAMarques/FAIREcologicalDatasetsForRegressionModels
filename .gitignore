@@ -1,0 +1,6 @@
+.quarto/
+*_files/
+.Rhistory
+.Rproj.user/
+Thumbs.db
+.DS_Store

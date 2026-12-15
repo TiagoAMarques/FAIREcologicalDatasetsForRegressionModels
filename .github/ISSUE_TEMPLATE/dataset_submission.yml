@@ -1,0 +1,73 @@
+name: Propose an ecological dataset
+description: Suggest a FAIR ecological dataset for the discovery catalogue
+title: "Dataset proposal: "
+labels: ["dataset proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing. This repository links to datasets at their original repositories; do not upload the data here.
+  - type: input
+    id: title
+    attributes:
+      label: Dataset title
+    validations:
+      required: true
+  - type: input
+    id: data_url
+    attributes:
+      label: Canonical dataset URL
+      description: Link to the dataset record itself, preferably using a DOI.
+      placeholder: https://doi.org/...
+    validations:
+      required: true
+  - type: input
+    id: citation
+    attributes:
+      label: Requested citation
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence or terms of reuse
+      description: Provide the licence name and a link if available.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Ecological context and study design
+      description: Include the observational unit, replication, grouping and sampling effort.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: Principal files and variables
+      description: Describe formats and likely response, predictor, grouping and effort variables. Do not attach the files.
+    validations:
+      required: true
+  - type: textarea
+    id: modelling
+    attributes:
+      label: Potential modelling exercises
+      description: Explain which questions the design could support and why.
+    validations:
+      required: true
+  - type: textarea
+    id: cautions
+    attributes:
+      label: Important cautions
+      description: Note dependence, detection, missingness, zeros, censoring, spatial structure or other limitations.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I linked to the original dataset record and did not upload third-party data.
+          required: true
+        - label: I checked that the source states access conditions and a citation or attribution route.
+          required: true
