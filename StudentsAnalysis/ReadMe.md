@@ -15,3 +15,13 @@ All code will be shared via a quarto dynamic report with colleagues as study ele
 4. Discussion
 5. Any other learning outcomes and/or tips for colleagues
 6. Add your material to this github: 
+
+## How to contribute your report
+
+Follow the beginner-friendly, step-by-step guide on the project website:
+
+https://tiagoamarques.github.io/FAIREcologicalDatasetsForRegressionModels/contribute-analysis.html
+
+Each group should add one clearly named subfolder inside `StudentsAnalysis`. Include
+the editable `.qmd`, its rendered output (preferably a self-contained `.html`) and a
+short `README.md` naming the group members, dataset, ecological question and output.

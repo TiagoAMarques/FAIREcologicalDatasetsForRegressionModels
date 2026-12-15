@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Step-by-step instructions for students contributing a Quarto ecological analysis through GitHub.">
+  <title>Contribute with an analysis · Ecological Data for Modelling</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="stylesheet" href="assets/styles.css?v=20261215-3">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Ecological Data for Modelling home"><span class="brand-mark" aria-hidden="true">ED</span><span>Ecological Data for Modelling</span></a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html#datasets">Datasets</a>
+      <a href="catalogue.html">Teaching catalogue</a>
+      <a href="index.html#contribute">Contribute a dataset</a>
+      <a class="nav-cta" href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels/tree/main/StudentsAnalysis">Student analyses</a>
+    </nav>
+  </header>
+
+  <main class="guide-main">
+    <section class="guide-hero">
+      <p class="eyebrow">STUDENT CONTRIBUTIONS · QUARTO · GITHUB</p>
+      <h1>Contribute with an analysis</h1>
+      <p class="hero-lede">A browser-based guide for students who have never used GitHub. Prepare a reproducible Quarto report, upload it to your own copy of the repository, and ask for it to be included in the class collection.</p>
+      <div class="guide-actions">
+        <a class="button primary" href="#prepare">Start the procedure</a>
+        <a class="button secondary" href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels">Open the repository</a>
+      </div>
+    </section>
+
+    <div class="guide-layout">
+      <aside class="guide-nav" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#assignment">The assignment</a>
+        <a href="#prepare">Prepare the report</a>
+        <a href="#files">Files to contribute</a>
+        <a href="#fork">Make your GitHub copy</a>
+        <a href="#upload">Upload the analysis</a>
+        <a href="#pull-request">Open a pull request</a>
+        <a href="#after">After submission</a>
+        <a href="#troubleshooting">Common problems</a>
+      </aside>
+
+      <div class="guide-content">
+        <section id="assignment" class="assignment-box">
+          <p class="eyebrow">THE ASSIGNMENT</p>
+          <h2>Conduct a full ecological analysis and share it as a study resource</h2>
+          <p><strong>In groups of four</strong>, search online for a real ecological dataset with special modelling features selected by your group. Use it to illustrate the relevant methods and conduct a complete analysis that colleagues can learn from.</p>
+          <p>If you find a new suitable dataset, also propose it for the main <a href="index.html#contribute">dataset catalogue</a>.</p>
+          <p>Your Quarto report should contain:</p>
+          <ol>
+            <li><strong>Introduction</strong>, including a brief description of the data and the ecological question.</li>
+            <li><strong>Methods used.</strong></li>
+            <li><strong>Results.</strong></li>
+            <li><strong>Discussion.</strong></li>
+            <li><strong>Other learning outcomes or practical tips</strong> for colleagues.</li>
+          </ol>
+        </section>
+
+        <section id="prepare">
+          <p class="eyebrow">BEFORE GITHUB</p>
+          <h2>Prepare and test the Quarto report</h2>
+          <ol class="step-list">
+            <li><h3>Choose one group contact</h3><p>One student should submit the group’s files. Put all four students’ names in the report and in the pull-request description.</p></li>
+            <li><h3>Work inside one project folder</h3><p>Keep the <code>.qmd</code>, images, bibliography and other supporting files together. Use relative paths such as <code>data/example.csv</code>, never paths beginning with <code>C:\Users\...</code>.</p></li>
+            <li><h3>Make the HTML self-contained</h3><p>Add <code>embed-resources: true</code> under the HTML format. This places figures and page assets inside one HTML file, making it much easier to share.</p><pre><code>format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  echo: true
+  warning: false</code></pre></li>
+            <li><h3>Render from a clean R session</h3><p>Restart R, render the report, and open the resulting HTML. Check that the code runs in order, figures and tables appear, links work, and no private paths, passwords or tokens are exposed.</p></li>
+            <li><h3>Credit data and software</h3><p>Link to the original dataset, provide its requested citation and licence, cite important methods or packages, and include enough information for a colleague to obtain the data legally.</p></li>
+          </ol>
+        </section>
+
+        <section id="files">
+          <p class="eyebrow">WHAT TO SUBMIT</p>
+          <h2>Create a clearly named group folder</h2>
+          <p>Use a short folder name containing the year, group and topic, for example <code>2026-group-03-bird-occupancy</code>. Your contribution should look approximately like this:</p>
+          <div class="file-tree">StudentsAnalysis/
+└── 2026-group-03-bird-occupancy/
+    ├── bird-occupancy.qmd
+    ├── bird-occupancy.html
+    ├── README.md
+    ├── references.bib        (if used)
+    └── figures/              (only files not embedded in the HTML)</div>
+          <div class="checklist">
+            <strong>Minimum required files</strong>
+            <ul>
+              <li>The editable Quarto source: <code>.qmd</code>.</li>
+              <li>The rendered output: preferably one self-contained <code>.html</code>.</li>
+              <li>A short <code>README.md</code> naming the group members, dataset, ecological question, output file and any special instructions.</li>
+            </ul>
+          </div>
+          <div class="note-box"><strong>Do not automatically upload a copy of the dataset.</strong> Link to its original repository. Include data files only when their licence permits redistribution and they are reasonably small. Never upload confidential, sensitive or restricted-location ecological data.</div>
+        </section>
+
+        <section id="fork">
+          <p class="eyebrow">GITHUB STEP 1</p>
+          <h2>Make your own copy of the repository</h2>
+          <ol class="step-list">
+            <li><h3>Create or sign in to a GitHub account</h3><p>Go to <a href="https://github.com/">GitHub</a>. Only the group member submitting the work needs to carry out these steps.</p></li>
+            <li><h3>Open the class repository</h3><p>Visit <a href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels">FAIREcologicalDatasetsForRegressionModels</a>.</p></li>
+            <li><h3>Select Fork</h3><p>Click <strong>Fork</strong> near the upper-right, keep the suggested owner and repository name, and click <strong>Create fork</strong>. A fork is your personal GitHub copy; editing it does not immediately change the class repository.</p></li>
+          </ol>
+        </section>
+
+        <section id="upload">
+          <p class="eyebrow">GITHUB STEP 2</p>
+          <h2>Upload the analysis to your fork</h2>
+          <ol class="step-list">
+            <li><h3>Open <code>StudentsAnalysis</code></h3><p>In your fork, click the <code>StudentsAnalysis</code> folder.</p></li>
+            <li><h3>Create your group folder</h3><p>Choose <strong>Add file → Create new file</strong>. In the filename box enter, for example, <code>2026-group-03-bird-occupancy/README.md</code>. GitHub interprets the slash as a new folder. Add the group names and a short description, then click <strong>Commit changes</strong>.</p></li>
+            <li><h3>Upload the remaining files</h3><p>Open the new group folder and choose <strong>Add file → Upload files</strong>. Drag in the <code>.qmd</code>, rendered <code>.html</code>, bibliography and any permitted supporting files. Add a short message such as <em>Add Group 03 bird occupancy analysis</em>, then commit the upload.</p></li>
+            <li><h3>Inspect the uploaded folder</h3><p>Confirm that the source and output are present and that the HTML filename cited in your README is correct. GitHub may not preview a large HTML file; that does not mean the upload failed.</p></li>
+          </ol>
+        </section>
+
+        <section id="pull-request">
+          <p class="eyebrow">GITHUB STEP 3</p>
+          <h2>Ask for the work to be added to the class repository</h2>
+          <ol class="step-list">
+            <li><h3>Start the contribution</h3><p>Return to the main page of your fork. Click <strong>Contribute</strong> and then <strong>Open pull request</strong>. If that button is absent, open the original repository, choose <strong>Pull requests → New pull request</strong>, and select <strong>compare across forks</strong>.</p></li>
+            <li><h3>Check the direction</h3><p>The base repository should be <code>TiagoAMarques/FAIREcologicalDatasetsForRegressionModels</code> on branch <code>main</code>. The head repository should be your fork.</p></li>
+            <li><h3>Describe the contribution</h3><p>Use a title such as <em>Student analysis: Group 03 bird occupancy</em>. In the description list all group members, the dataset and source link, ecological question, methods, and the folder added.</p></li>
+            <li><h3>Create the pull request</h3><p>Click <strong>Create pull request</strong>. This submits a proposal for review; it does not overwrite the class repository.</p></li>
+          </ol>
+        </section>
+
+        <section id="after">
+          <p class="eyebrow">AFTER SUBMISSION</p>
+          <h2>Respond to review comments</h2>
+          <p>The instructor may request corrections. Edit or upload replacement files in the same folder of your fork and commit them. The open pull request updates automatically; do not create a second pull request for the same analysis.</p>
+          <div class="checklist">
+            <strong>Final review checklist</strong>
+            <ul>
+              <li>Four student names are stated.</li>
+              <li>The ecological question and sampling design are clear.</li>
+              <li>The original dataset and licence are linked and cited.</li>
+              <li>The report includes code, model diagnostics and interpretation.</li>
+              <li>The <code>.qmd</code> renders and the HTML opens.</li>
+              <li>No absolute local paths, credentials or sensitive data are present.</li>
+              <li>Only your group’s folder is changed in the pull request.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="troubleshooting">
+          <p class="eyebrow">COMMON PROBLEMS</p>
+          <h2>If something goes wrong</h2>
+          <h3>The report works only on one student’s computer</h3><p>Replace absolute paths with relative paths, place required small files inside the project folder, and render again from a restarted R session.</p>
+          <h3>The HTML has a separate <code>_files</code> folder</h3><p>Use <code>embed-resources: true</code> and render again. Otherwise, every generated asset must be uploaded with exactly the same folder structure.</p>
+          <h3>GitHub refuses a file</h3><p>Browser uploads are limited in size. Do not commit very large data, audio or image collections. Link to the original repository and use a reproducible download or sampling step where appropriate.</p>
+          <h3>The pull request contains unrelated changes</h3><p>Stop and ask for help before submitting. A student contribution should normally add only one new folder beneath <code>StudentsAnalysis</code>.</p>
+          <div class="guide-actions"><a class="button primary" href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels/tree/main/StudentsAnalysis">Open StudentsAnalysis</a><a class="button secondary" href="index.html">Return to the dataset catalogue</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer><p>Curated for Ecological Modelling by Tiago A. Marques and contributors.</p><p><a href="index.html">Home</a> · <a href="catalogue.html">Catalogue</a> · <a href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels">GitHub repository</a></p></footer>
+</body>
+</html>
