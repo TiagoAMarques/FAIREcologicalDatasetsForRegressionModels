@@ -11,27 +11,27 @@ Fiebergetal2009,https://doi.org/10.1111/j.1365-2664.2009.01692.x,Publication and
 FishLengths,https://zenodo.org/records/10552217,Data repository,Zenodo record containing the teaching CSV and metadata.
 Graemeetal2025,https://doi.org/10.5061/dryad.2z34tmq07,Data repository,Dryad dataset.
 GroganWood2025,https://doi.org/10.5061/dryad.wstqjq310,Data repository,Dryad dataset.
-Haasetal2026,,Contribution requested,Please add the canonical public data record.
-Hoppingetal2023,,Contribution requested,The catalogue notes a Zenodo record; please add its canonical URL.
-Jiang2025,,Contribution requested,Please add the canonical public data record.
-Larnoyetal2025,,Contribution requested,Please add the canonical public data record.
-Lettenmaier2025,,Contribution requested,Please add the canonical public data record.
-Lobo2025,,Contribution requested,Please add the canonical public data record.
-lunow_2026_forest_gaps,,Contribution requested,Please add the canonical public data record.
+Haasetal2026,https://doi.org/10.5281/zenodo.18303609,Data and code repository,Zenodo dataset and R code corresponding to the Marine Biology article.
+Hoppingetal2023,https://doi.org/10.5281/zenodo.7079124,Data repository,Zenodo record containing the raw acoustic data and annotations cited in the article.
+Jiang2025,https://github.com/jzhongwen/Climate-change-impacts-on-reptile-embryos-and-adults,Data and code repository,GitHub repository named in the article's data-availability statement.
+Larnoyetal2025,https://doi.org/10.5281/zenodo.17454526,Data repository,Zenodo dataset cited in the article's data-availability statement.
+Lettenmaier2025,https://doi.org/10.5281/zenodo.17291897,Data and code repository,Zenodo record containing the data and code cited in the article.
+Lobo2025,https://doi.org/10.20350/digitalCSIC/17722,Data repository,DIGITAL.CSIC dataset cited by the associated Journal of Animal Ecology article.
+lunow_2026_forest_gaps,https://doi.org/10.1111/1365-2656.70404,Publication and data statement,Newly published Journal of Animal Ecology article; follow its data-availability statement for the canonical data record.
 ManateesData,https://portal.edirepository.org/nis/mapbrowse?packageid=edi.2108.2,Data repository,Environmental Data Initiative package.
 Marulandaetal2026,,Contribution requested,Bibliographic and licence details still need confirmation.
-Pagano2024,,Contribution requested,Please add the canonical public data record.
+Pagano2024,https://doi.org/10.1038/s41467-023-44682-1,Open article and source data,The Nature Communications article provides its source-data and supplementary files.
 Pálsdóttiretal2025,https://doi.org/10.5061/dryad.qfttdz0w5,Data repository,Dryad dataset.
 Pangetal2023,https://doi.org/10.1002/ecs2.4589,Open article and data statement,Follow the article's data-availability statement.
-Pascarella2026,,Contribution requested,Please add the canonical public data record.
+Pascarella2026,https://doi.org/10.20935/AcadBiol8101,Open article and supplements,The open article provides the supplementary bee species tables used by the catalogue entry.
 Rodriguezetal2022,https://chesapeakedolphinwatch.org/,Project data portal,Citizen-science project website; confirm reuse terms for downloads.
 Sponges,https://ars.els-cdn.com/content/image/1-s2.0-S1364815217301615-mmc2.csv,Direct data file,Publisher-hosted supplementary CSV; consult the associated publication for context and citation.
-Tayloretal2025,,Contribution requested,Please add the canonical public data record.
-Tuttleetal2025,,Contribution requested,Please add the canonical public data record.
+Tayloretal2025,https://figshare.com/projects/Passive_acoustic_monitoring_reveals_temporal_and_environmental_drivers_of_the_cetacean_community_in_the_southern_Great_Barrier_Reef/257363,Data repository,Figshare project cited in the article's data-availability statement.
+Tuttleetal2025,https://doi.org/10.5061/dryad.xsj3tx9f3,Data and code repository,Dryad record containing the workbook and R code.
 UrsilloMcGraw2026,https://doi.org/10.5061/dryad.p2ngf1w64,Data repository,Dryad dataset.
-Vaadiaetal2025,,Contribution requested,Please add the canonical public data record.
+Vaadiaetal2025,https://doi.org/10.5281/zenodo.16152589,Data code and tutorial repository,Zenodo record cited by the authors for the training data model-building code and tutorial.
 Venturaetal2025,https://doi.org/10.5061/dryad.vt4b8gv5k,Data repository,Dryad dataset.
-Wadaetal,,Contribution requested,Please add the canonical public data record.
+Wadaetal,https://doi.org/10.5061/dryad.f4qrfj73h,Data repository,Dryad record containing the predator-snail and prey-limpet trajectory workbook.
 Wildlife_Insights_Images,https://www.wildlifeinsights.org/,Data portal,Wildlife Insights portal; access conditions vary by project.
 Wuetal2026,https://doi.org/10.5061/dryad.hmgqnk9zv,Data repository,Dryad dataset.
 Ziegerhornetal2026,https://doi.org/10.5061/dryad.7wm37pw54,Data repository,Dryad dataset.
