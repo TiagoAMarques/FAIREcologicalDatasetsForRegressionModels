@@ -1,0 +1,177 @@
+---
+title: "Ecological datasets for modelling"
+subtitle: "A dynamic teaching catalogue for Ecological Modelling"
+author: "Tiago A. Marques"
+date: last-modified
+bibliography: ecological_datasets.bib
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    code-fold: true
+    code-tools: true
+    embed-resources: true
+    link-external-newwindow: true
+    smooth-scroll: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+options(width = 100, scipen = 999)
+
+catalogue <- read.csv(
+  "ecological_datasets_metadata.csv",
+  check.names = FALSE,
+  stringsAsFactors = FALSE,
+  encoding = "UTF-8"
+)
+catalogue$catalogue_order <- seq_len(nrow(catalogue))
+
+links <- read.csv(
+  "docs/data/data_links.csv",
+  check.names = FALSE,
+  stringsAsFactors = FALSE,
+  encoding = "UTF-8"
+)
+catalogue <- merge(catalogue, links, by = "folder", all.x = TRUE, sort = FALSE)
+catalogue <- catalogue[order(catalogue$catalogue_order), ]
+
+model_terms <- c("LM", "GLM", "GAM", "GLMM", "GAMM", "occupancy", "N-mixture",
+                 "survival", "capture", "spatial", "time-series", "community")
+model_counts <- vapply(model_terms, function(term) {
+  sum(grepl(term, catalogue$modelling_uses, ignore.case = TRUE, fixed = TRUE))
+}, integer(1))
+```
+
+## How to use this catalogue
+
+This report introduces freely available ecological datasets at their original
+repositories. It is a **map of possibilities**, not a substitute for each study's
+paper, README, metadata, licence or data dictionary. Before fitting a model, identify
+the response, observational unit, replication, grouping structure, sampling effort,
+and the process that generated missing values or zeros.
+
+The prose below is curated for teaching. The report stores links, citations and
+descriptive metadata only. It does not copy, mirror or redistribute the datasets.
+
+::: {.callout-important}
+## Data stewardship
+
+Dataset files remain with their creators or trusted repositories. Check the licence,
+access conditions and citation requirements at the original source before reuse.
+Large audio, image and archive collections should normally be sampled or
+pre-processed rather than loaded wholesale.
+:::
+
+## Collection at a glance
+
+```{r}
+#| label: collection-summary
+summary_table <- data.frame(
+  Dataset = catalogue$title,
+  Year = catalogue$year,
+  `Source record` = ifelse(nzchar(catalogue$url), catalogue$link_type, "Link requested"),
+  `Good starting points` = catalogue$modelling_uses,
+  check.names = FALSE
+)
+knitr::kable(summary_table, format = "html", escape = TRUE) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("striped", "hover", "condensed"),
+    full_width = TRUE,
+    font_size = 12
+  ) |>
+  kableExtra::scroll_box(width = "100%", height = "520px")
+```
+
+Across the `r nrow(catalogue)` folders, frequent teaching opportunities include:
+
+```{r}
+#| label: model-coverage
+coverage <- data.frame(
+  `Model or topic` = model_terms,
+  `Potential datasets` = unname(model_counts),
+  check.names = FALSE
+)
+knitr::kable(coverage, format = "html", escape = TRUE)
+```
+
+These counts are indicative: a method name appearing in a description does not mean
+that it is automatically justified. The design and scientific question decide the model.
+
+## Dataset catalogue
+
+```{r}
+#| label: dataset-sections
+#| results: asis
+for (i in seq_len(nrow(catalogue))) {
+  d <- catalogue[i, ]
+  cat("\n### ", d$title, "\n\n", sep = "")
+  cat("**Catalogue ID:** `", d$folder, "`  ", sep = "")
+  cat("**Citation:** [@", d$bibkey, "]\n\n", sep = "")
+
+  cat(d$ecological_context, ". ", d$key_characteristics, ".\n\n", sep = "")
+
+  cat("| Characteristic | Catalogue information |\n")
+  cat("|---|---|\n")
+  cat("| Principal teaching files | ", gsub("\\|", "\\\\|", d$teaching_files), " |\n", sep = "")
+  cat("| Source-record type | ", ifelse(nzchar(d$link_type), d$link_type, "Canonical link requested"), " |\n", sep = "")
+  cat("| Access note | ", gsub("\\|", "\\\\|", d$access_note), " |\n\n", sep = "")
+
+  if (!is.na(d$url) && nzchar(d$url)) {
+    cat("[Open the original source or dataset record](", d$url, "){.btn .btn-primary target=\"_blank\"}\n\n", sep = "")
+  } else {
+    cat("**Contribution wanted:** help add the canonical public dataset URL.\n\n")
+  }
+
+  cat("**Modelling opportunities.** ", d$modelling_uses, ".\n\n", sep = "")
+  cat("**Points to resolve before modelling.** ", d$cautions, ".\n\n", sep = "")
+
+}
+```
+
+## Choosing a dataset for a class exercise
+
+Use the response and design—not the desired software—to narrow the collection:
+
+| Scientific structure | Useful starting points | Questions to ask first |
+|---|---|---|
+| Continuous response | Fish lengths, tundra growth, nestling morphology, movement summaries | Is the response positive or bounded? Is variance constant? Are observations nested? |
+| Counts or rates | Bees, birds, beetles, owl calls, marine detections | What is the exposure/effort? Is overdispersion plausible? Can abundance be separated from detection? |
+| Presence/absence or detection | Bat nest boxes, camera traps, acoustic detections | Are there repeat visits? Is a zero a true absence or a non-detection? |
+| Nonlinear temporal/environmental response | Acoustic activity, long-term reef change, tree growth | Should a smooth be cyclic? Is residual autocorrelation left after the smooth? |
+| Repeated or nested observations | Nestlings in broods, plots in treatments, calls in tags, repeated sites | Which grouping effects follow from the sampling design? Are random slopes scientifically plausible? |
+| Communities and many species | Mites, trees, birds, beetles, camera traps | Is the goal diversity, composition, co-occurrence or species-specific response? |
+| Spatial observations | DolphinWatch, tropical trees, camera traps | Where is effort measured? Is residual spatial dependence present? |
+| Survival or encounter histories | European shags, bee mark–recapture | What defines an encounter occasion? Is the population open or closed? |
+
+::: {.callout-tip}
+## A productive student workflow
+
+1. Read the README, paper and licence.
+2. Draw the sampling design and state the observational unit.
+3. Make a data dictionary for the variables actually used.
+4. Plot the raw response against the main predictors, retaining group identities.
+5. Write the stochastic and systematic parts of a candidate model in words.
+6. Fit a simple model first, diagnose it, and add complexity only when the design or residuals support it.
+7. Report effect sizes, uncertainty and the scale of prediction—not only significance tests.
+:::
+
+## Reproducibility
+
+The report can be rendered from its directory with:
+
+```{bash}
+#| eval: false
+quarto render ecological_datasets_catalogue.qmd
+```
+
+The render uses only the repository metadata, source-link table and bibliography.
+It does not require a local copy of any dataset.
+
+## References

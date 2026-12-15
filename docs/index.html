@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A curated catalogue of freely available ecological datasets for learning and teaching statistical modelling.">
+  <title>Ecological Data for Modelling</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Ecological Data for Modelling home">
+      <span class="brand-mark" aria-hidden="true">ED</span>
+      <span>Ecological Data for Modelling</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#datasets">Datasets</a>
+      <a href="catalogue.html">Teaching catalogue</a>
+      <a href="#contribute">Contribute</a>
+      <a class="nav-cta" href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels">GitHub repository</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OPEN ECOLOGICAL DATA · MODELLING PRACTICE · FAIR CONTRIBUTIONS</p>
+        <h1>Real ecological data for learning how models meet field design</h1>
+        <p class="hero-lede">Find datasets at their original public repositories for practice with linear models, GLMs, GAMs, mixed models, occupancy, detection, spatial analysis, time series, movement models and more.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#datasets">Explore the datasets</a>
+          <a class="button secondary" href="#contribute">Contribute a FAIR dataset</a>
+        </div>
+        <p class="hero-note"><strong>This is a discovery catalogue, not a data archive.</strong> Dataset files remain with their creators or trusted repositories. Always check the source licence, citation and documentation before reuse.</p>
+      </div>
+      <div class="hero-panel" aria-label="Collection summary">
+        <div class="stat"><strong id="dataset-count">36</strong><span>curated dataset leads</span></div>
+        <div class="stat"><strong id="linked-count">—</strong><span>records with a source link</span></div>
+        <div class="stat"><strong id="model-count">—</strong><span>modelling approaches represented</span></div>
+        <div class="mini-design" aria-hidden="true">
+          <span class="plot plot-a"></span><span class="plot plot-b"></span><span class="plot plot-c"></span>
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles" aria-label="Repository principles">
+      <article><span>01</span><h2>Start with design</h2><p>Each entry highlights observational units, replication, grouping, effort and the processes behind zeros or missing values.</p></article>
+      <article><span>02</span><h2>Model with purpose</h2><p>Suggested methods are starting points, not prescriptions. The ecological question and sampling design determine the model.</p></article>
+      <article><span>03</span><h2>Credit the source</h2><p>Follow the original repository’s citation, licence and access conditions. This catalogue does not relicense third-party data.</p></article>
+    </section>
+
+    <section class="dataset-section" id="datasets">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Find a dataset for the question you want to practise</h2></div>
+        <a class="text-link" href="catalogue.html">Open the full teaching catalogue</a>
+      </div>
+
+      <div class="controls" aria-label="Dataset filters">
+        <label class="search-field"><span>Search</span><input id="search" type="search" placeholder="Species, ecosystem, response or method…"></label>
+        <label><span>Modelling approach</span><select id="model-filter"><option value="">All approaches</option></select></label>
+        <label><span>Link status</span><select id="link-filter"><option value="">All records</option><option value="linked">Source link available</option><option value="missing">Link contribution wanted</option></select></label>
+      </div>
+
+      <p class="results-status" id="results-status" role="status" aria-live="polite">Loading datasets…</p>
+      <div class="dataset-grid" id="dataset-grid"></div>
+      <noscript><p>This searchable catalogue requires JavaScript. The <a href="catalogue.html">full teaching catalogue</a> remains available without it.</p></noscript>
+    </section>
+
+    <section class="fair-section" id="contribute">
+      <div class="fair-intro">
+        <p class="eyebrow">HELP THE COLLECTION GROW</p>
+        <h2>Contribute ecological data that others can find, access, understand and reuse</h2>
+        <p>A useful contribution points to a stable public repository and supplies enough context for a student to identify the response, sampling unit, design and appropriate first model.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels/issues/new?template=dataset_submission.yml">Propose a dataset</a>
+          <a class="button secondary" href="https://github.com/TiagoAMarques/FAIREcologicalDatasetsForRegressionModels/blob/main/CONTRIBUTING.md">Read the contribution guide</a>
+        </div>
+      </div>
+      <div class="fair-grid">
+        <article><strong>F</strong><h3>Findable</h3><p>Use a persistent identifier, descriptive title, keywords and a complete citation.</p></article>
+        <article><strong>A</strong><h3>Accessible</h3><p>Link to a stable public record and state clearly how the files can be obtained.</p></article>
+        <article><strong>I</strong><h3>Interoperable</h3><p>Prefer open formats, documented variables, units, missing-value codes and relational keys.</p></article>
+        <article><strong>R</strong><h3>Reusable</h3><p>Include a licence, provenance, methods, limitations and the citation requested by the data creators.</p></article>
+      </div>
+    </section>
+
+    <section class="classroom-section">
+      <div><p class="eyebrow">FOR STUDENTS</p><h2>Do not begin with software</h2></div>
+      <ol>
+        <li>Read the paper, README, metadata and licence.</li>
+        <li>Draw the sampling design and state the observational unit.</li>
+        <li>Identify the response support, effort, grouping and dependence.</li>
+        <li>Plot the raw data before writing a candidate model.</li>
+        <li>Fit a simple model first, diagnose it and justify added complexity.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Curated for Ecological Modelling by Tiago A. Marques and contributors.</p>
+    <p><a href="catalogue.html">Catalogue</a> · <a href="data/ecological_datasets_metadata.csv">Metadata</a> · <a href="https://www.go-fair.org/fair-principles/">FAIR principles</a></p>
+  </footer>
+</body>
+</html>
