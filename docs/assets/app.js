@@ -1,5 +1,8 @@
-const DATA_FILE = "data/ecological_datasets_metadata.csv";
-const LINKS_FILE = "data/data_links.csv";
+// Change this release token whenever catalogue data are updated. It prevents
+// browsers and the GitHub Pages CDN from reusing an older CSV response.
+const CATALOGUE_RELEASE = "20261215-2";
+const DATA_FILE = `data/ecological_datasets_metadata.csv?v=${CATALOGUE_RELEASE}`;
+const LINKS_FILE = `data/data_links.csv?v=${CATALOGUE_RELEASE}`;
 
 function parseCSV(text) {
   const rows = [];
